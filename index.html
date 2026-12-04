@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apna Karigar | Aapke Shehar Ka Aapka Karigar</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            saffron: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            },
+            navy: {
+              800: '#1E3A8A',
+              900: '#0F172A',
+              950: '#090E1A',
+            },
+            trust: {
+              50: '#F0FDF4',
+              600: '#16A34A',
+              700: '#15803D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EA580C;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-orange-100 selection:text-orange-700">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-[100] flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2rem)]"></div>
+
+  <!-- ================= 1. STICKY NAVIGATION BAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+
+        <!-- Brand Logo + Tagline -->
+        <a href="#" onclick="resetAllFilters(event)" class="flex items-center gap-2.5 shrink-0 group">
+          <!-- Custom SVG Logo inspired by Apna Karigar Brand Mark -->
+          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-navy-900 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 9L9 33H14.5L20 20.5L25.5 33H31L20 9Z" fill="white"/>
+              <rect x="11" y="23" width="18" height="4.5" rx="1.5" fill="#F97316"/>
+              <circle cx="11.5" cy="25.25" r="2" fill="#2563EB"/>
+              <circle cx="28.5" cy="25.25" r="2" fill="#2563EB"/>
+              <circle cx="20" cy="7" r="3" fill="#16A34A" stroke="white" stroke-width="1.2"/>
+            </svg>
+            <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-trust-600 text-white text-[9px] flex items-center justify-center border-2 border-white" title="Verified Platform">
+              <i class="fa-solid fa-check"></i>
+            </span>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold text-lg sm:text-xl tracking-tight text-navy-900">
+              APNA <span class="text-saffron-600">KARIGAR</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-medium text-slate-500 hidden sm:block">
+              Aapke Shehar Ka Aapka Karigar
+            </div>
+          </div>
+        </a>
+
+        <!-- Live City Selector -->
+        <div class="hidden md:flex items-center bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 gap-2">
+          <i class="fa-solid fa-location-dot text-saffron-600 text-sm"></i>
+          <select id="nav-city-select" aria-label="Select City" class="bg-transparent text-sm font-semibold text-navy-900 focus:outline-none cursor-pointer pr-1">
+            <option value="All">All NCR Cities</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Noida">Noida</option>
+            <option value="Greater Noida">Greater Noida</option>
+            <option value="Gurugram">Gurugram</option>
+          </select>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600">
+          <a href="#services" class="hover:text-saffron-600 transition-colors">Services</a>
+          <a href="#directory" class="hover:text-saffron-600 transition-colors">Find Karigars</a>
+          <a href="#b2b-hub" class="hover:text-saffron-600 transition-colors">B2B & Society AMC</a>
+          <a href="#trust-referral" class="hover:text-saffron-600 transition-colors">Referral & Offers</a>
+          <button onclick="openKarigarModal()" class="text-navy-800 hover:text-saffron-600 transition-colors">Join as Karigar</button>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- WhatsApp Booking Quick Button -->
+          <button onclick="openWhatsAppModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-trust-50 text-trust-700 border border-green-200 hover:bg-green-100 text-xs font-bold transition-colors">
+            <i class="fa-brands fa-whatsapp text-base text-trust-600"></i>
+            <span class="hidden xl:inline">WhatsApp Book</span>
+          </button>
+
+          <!-- My Bookings Trigger -->
+          <button onclick="openBookingsDrawer()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            <i class="fa-solid fa-calendar-check text-saffron-500"></i>
+            <span>My Bookings</span>
+            <span id="bookings-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-saffron-600 text-white text-[11px] font-bold flex items-center justify-center">1</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile City + Quick Links Bar -->
+      <div class="flex md:hidden items-center justify-between gap-2 pb-2.5 pt-1 border-t border-slate-100 overflow-x-auto no-scrollbar">
+        <div class="flex items-center bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 gap-1.5 shrink-0">
+          <i class="fa-solid fa-location-dot text-saffron-600 text-xs"></i>
+          <select id="mobile-city-select" aria-label="Select City Mobile" class="bg-transparent text-xs font-semibold text-navy-900 focus:outline-none">
+            <option value="All">All NCR</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Noida">Noida</option>
+            <option value="Greater Noida">Greater Noida</option>
+            <option value="Gurugram">Gurugram</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold text-slate-600 shrink-0">
+          <a href="#services" class="hover:text-saffron-600">Services</a>
+          <a href="#directory" class="hover:text-saffron-600">Karigars</a>
+          <a href="#b2b-hub" class="hover:text-saffron-600">B2B AMC</a>
+          <button onclick="openKarigarModal()" class="text-saffron-600 font-bold">Join</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 2. HERO SECTION (#KaamWalaTrustedWala) ================= -->
+  <section class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-blue-950 text-white overflow-hidden">
+    <!-- Subtle Decorative Background Glows -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-saffron-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-trust-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20 relative z-10">
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <!-- Campaign Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs sm:text-sm font-semibold text-orange-300">
+          <span class="w-2 h-2 rounded-full bg-trust-600 animate-pulse"></span>
+          <span>#KaamWalaTrustedWala • 1,500+ Verified Workers Across NCR</span>
+        </div>
+
+        <!-- Headline & Subheadline -->
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Trusted Local Workers. <br class="hidden sm:block" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">One Simple Platform.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          "Kaam ke liye kisi par bharosa mat karo. Verified ApnaKarigar choose karo." — Book background-checked Electricians, Plumbers, Rajmistris, Helpers & more in minutes.
+        </p>
+
+        <!-- Interactive Search Bar -->
+        <form id="hero-search-form" onsubmit="handleHeroSearch(event)" class="bg-white p-2 rounded-2xl shadow-2xl max-w-3xl mx-auto flex flex-col sm:flex-row gap-2 text-slate-900">
+          <div class="flex items-center gap-2 px-3 py-2.5 sm:w-44 bg-slate-50 rounded-xl border border-slate-200">
+            <i class="fa-solid fa-location-dot text-saffron-600"></i>
+            <select id="hero-city-select" class="w-full bg-transparent text-sm font-semibold text-navy-900 focus:outline-none cursor-pointer">
+              <option value="All">All NCR</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Noida">Noida</option>
+              <option value="Greater Noida">Greater Noida</option>
+              <option value="Gurugram">Gurugram</option>
+            </select>
+          </div>
+
+          <div class="flex-1 flex items-center gap-2 px-3 py-2.5 bg-slate-50 rounded-xl border border-slate-200">
+            <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+            <input
+              id="hero-search-input"
+              type="text"
+              placeholder="Search Electrician, Plumber, Rajmistri, Sector 62..."
+              class="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
+            />
+          </div>
+
+          <button type="submit" class="px-6 py-3 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm shadow-lg shadow-orange-600/30 transition-all flex items-center justify-center gap-2 shrink-0">
+            <span>Find Karigar</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- First-Booking Offer Banner -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-400/40 text-xs sm:text-sm">
+          <span class="font-semibold text-orange-200">
+            <i class="fa-solid fa-tag mr-1.5 text-orange-400"></i>First Visit Offer: Get <strong>₹50 OFF</strong> on ₹149 Inspection Fee
+          </span>
+          <button type="button" onclick="copyText('KAAM50', 'Promo code KAAM50 copied! Apply at checkout.')" class="px-3 py-1 rounded-lg bg-white text-navy-900 font-extrabold text-xs tracking-wider hover:bg-orange-50 transition-colors flex items-center gap-1.5 shadow">
+            <span>KAAM50</span>
+            <i class="fa-regular fa-copy text-saffron-600"></i>
+          </button>
+        </div>
+
+        <!-- Trust Highlights Bar -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 max-w-4xl mx-auto text-left">
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+            <div class="w-9 h-9 rounded-lg bg-trust-600/20 text-green-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="text-xs">
+              <div class="font-bold text-white">ID & Police Verified</div>
+              <div class="text-slate-400">Aadhaar checked workers</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+            <div class="w-9 h-9 rounded-lg bg-saffron-600/20 text-orange-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-indian-rupee-sign"></i>
+            </div>
+            <div class="text-xs">
+              <div class="font-bold text-white">₹149 Starting Visit</div>
+              <div class="text-slate-400">Transparent upfront rates</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+            <div class="w-9 h-9 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div class="text-xs">
+              <div class="font-bold text-white">Direct Call & WhatsApp</div>
+              <div class="text-slate-400">Zero middleman delays</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div class="text-xs">
+              <div class="font-bold text-white">UPI & Cash Payments</div>
+              <div class="text-slate-400">Pay safely after inspection</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 12 SERVICE CATEGORIES GRID ================= -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-saffron-600">Skilled • Semi-Skilled • Labour</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">12 Local Service Categories</h2>
+        <p class="text-sm text-slate-500 mt-1">Tap any category to filter verified karigars in your locality. Inspection starts at ₹149.</p>
+      </div>
+      <button onclick="selectCategory('All')" class="self-start sm:self-auto px-4 py-2 rounded-xl border border-slate-200 bg-white hover:border-saffron-500 text-xs font-bold text-navy-900 transition-colors">
+        Show All Categories
+      </button>
+    </div>
+
+    <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- ================= 4. VERIFIED KARIGAR MARKETPLACE DIRECTORY ================= -->
+  <section id="directory" class="bg-white border-y border-slate-200 py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Directory Header & Filter Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-slate-200">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Verified Karigars Near You</h2>
+            <span id="active-city-pill" class="px-2.5 py-0.5 rounded-full bg-orange-100 text-saffron-700 text-xs font-bold">All NCR</span>
+          </div>
+          <p id="directory-count" class="text-sm text-slate-500 mt-1">Showing 14 verified workers</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Category Dropdown -->
+          <select id="filter-category" aria-label="Filter by Category" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-navy-900 focus:outline-none focus:border-saffron-500">
+            <option value="All">All Trades (12)</option>
+          </select>
+
+          <!-- Skill Tier Dropdown -->
+          <select id="filter-tier" aria-label="Filter by Skill Tier" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-navy-900 focus:outline-none focus:border-saffron-500">
+            <option value="All">All Skill Tiers</option>
+            <option value="Skilled">Skilled</option>
+            <option value="Semi-Skilled">Semi-Skilled</option>
+            <option value="Labour">Labour</option>
+          </select>
+
+          <!-- Available Today Toggle -->
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none">
+            <input id="filter-available" type="checkbox" class="w-4 h-4 accent-saffron-600 rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm font-semibold text-navy-900">Available Today</span>
+          </label>
+
+          <!-- Sort Dropdown -->
+          <select id="filter-sort" aria-label="Sort Karigars" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-navy-900 focus:outline-none focus:border-saffron-500">
+            <option value="rating">Sort: Top Rated</option>
+            <option value="fee">Sort: Lowest Rate</option>
+            <option value="jobs">Sort: Most Jobs</option>
+            <option value="experience">Sort: Experience</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Karigar Cards Grid -->
+      <div id="karigar-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="directory-empty" class="hidden py-16 text-center space-y-3">
+        <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-user-slash"></i>
+        </div>
+        <h3 class="text-lg font-bold text-navy-900">No Karigars match your filters</h3>
+        <p class="text-sm text-slate-500 max-w-md mx-auto">Try switching to "All NCR Cities", clearing your search text, or turning off the "Available Today" filter.</p>
+        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-sm font-bold transition-colors">
+          Reset Filters
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 7. B2B, HOUSING SOCIETY, PG & CONTRACTOR HUB ================= -->
+  <section id="b2b-hub" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+    <div class="rounded-3xl bg-navy-900 text-white p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
+      <div class="absolute -right-24 -top-24 w-72 h-72 bg-saffron-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
+        <!-- Left Info & Tabs -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-saffron-600/20 border border-saffron-500/40 text-orange-300 text-xs font-bold uppercase tracking-wider">
+              B2B & Institutional Partnerships
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold mt-3 leading-tight">
+              Housing Societies, PGs & Bulk Contractor Supply
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2">
+              Dedicated Annual Maintenance Contracts (AMC) and verified on-demand labour teams for RWAs, Knowledge Park PGs/Hostels, and NCR builders.
+            </p>
+          </div>
+
+          <!-- Selectable Plan Tabs -->
+          <div class="flex flex-wrap gap-2" id="b2b-tabs">
+            <button type="button" onclick="selectB2BPlan('society')" data-plan="society" class="b2b-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-saffron-600 text-white transition-all">
+              Housing Societies AMC
+            </button>
+            <button type="button" onclick="selectB2BPlan('pg')" data-plan="pg" class="b2b-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">
+              PG & Hostel Maintenance
+            </button>
+            <button type="button" onclick="selectB2BPlan('contractor')" data-plan="contractor" class="b2b-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">
+              Contractor Bulk Labour
+            </button>
+          </div>
+
+          <!-- Dynamic Plan Details Card -->
+          <div id="b2b-plan-details" class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right Interactive Quote Form -->
+        <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 shadow-xl">
+          <h3 class="text-lg font-extrabold text-navy-900">Request Instant B2B Quote</h3>
+          <p class="text-xs text-slate-500 mt-0.5 mb-4">Get verified worker deployment within 24 hours.</p>
+
+          <form id="b2b-quote-form" onsubmit="handleB2BSubmit(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Selected Plan</label>
+              <select id="b2b-plan-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-saffron-500">
+                <option value="Housing Societies AMC">Housing Societies AMC</option>
+                <option value="PG & Hostel Maintenance Plan">PG & Hostel Maintenance Plan</option>
+                <option value="Contractor Bulk Labour Supply">Contractor Bulk Labour Supply</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">City</label>
+                <select id="b2b-city" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-saffron-500">
+                  <option>Greater Noida</option>
+                  <option>Noida</option>
+                  <option>Delhi</option>
+                  <option>Gurugram</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Flats / Workers Needed</label>
+                <input id="b2b-units" type="number" min="5" required placeholder="e.g. 50" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Organization / Society Name</label>
+              <input id="b2b-org" type="text" required placeholder="e.g. Gaur City RWA / Stanza PG" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Manager Phone Number</label>
+              <input id="b2b-phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500" />
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm shadow-lg shadow-orange-600/20 transition-all">
+              Get Instant Quote & Reference ID
+            </button>
+          </form>
+
+          <!-- Instant Confirmation Banner -->
+          <div id="b2b-success" class="hidden mt-4 p-4 rounded-xl bg-trust-50 border border-green-200 text-xs text-trust-700 space-y-1">
+            <div class="font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check text-trust-600"></i>
+              <span>B2B Request Registered!</span>
+            </div>
+            <p id="b2b-ref-text"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. #KaamWalaTrustedWala COMPARISON & REFERRAL REWARDS ================= -->
+  <section id="trust-referral" class="bg-slate-100/80 border-t border-slate-200 py-14 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Left: Trust Comparison Table -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-saffron-600">#KaamWalaTrustedWala</span>
+          <h2 class="text-2xl font-extrabold text-navy-900 mt-1">Why Choose Apna Karigar?</h2>
+          <p class="text-sm text-slate-500 mt-1 mb-6">Organising India's local workforce with safety, accountability, and fair pricing.</p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200">
+                  <th class="py-3 pr-3 font-bold text-slate-500">Feature</th>
+                  <th class="py-3 px-3 font-extrabold text-trust-700 bg-trust-50 rounded-t-xl">Apna Karigar</th>
+                  <th class="py-3 pl-3 font-bold text-slate-400">Informal Chowk / Local Ref</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                <tr>
+                  <td class="py-3.5 pr-3 font-semibold text-navy-900">Worker Verification</td>
+                  <td class="py-3.5 px-3 bg-trust-50/50 font-semibold text-trust-700"><i class="fa-solid fa-circle-check mr-1.5"></i>Aadhaar & Police Checked</td>
+                  <td class="py-3.5 pl-3 text-slate-500"><i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i>No background record</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-3 font-semibold text-navy-900">Pricing Transparency</td>
+                  <td class="py-3.5 px-3 bg-trust-50/50 font-semibold text-trust-700"><i class="fa-solid fa-circle-check mr-1.5"></i>₹149 Visit + Clear Rate Card</td>
+                  <td class="py-3.5 pl-3 text-slate-500"><i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i>Haggling & hidden extras</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-3 font-semibold text-navy-900">Arrival Safety</td>
+                  <td class="py-3.5 px-3 bg-trust-50/50 font-semibold text-trust-700"><i class="fa-solid fa-circle-check mr-1.5"></i>4-Digit OTP + Digital History</td>
+                  <td class="py-3.5 pl-3 text-slate-500"><i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i>Unreliable timing</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-3 font-semibold text-navy-900">Service Categories</td>
+                  <td class="py-3.5 px-3 bg-trust-50/50 font-semibold text-trust-700"><i class="fa-solid fa-circle-check mr-1.5"></i>Skilled + Semi-Skilled + Labour</td>
+                  <td class="py-3.5 pl-3 text-slate-500"><i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i>Fragmented contacts</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Referral Rewards Card -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-saffron-600 to-orange-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-white/10 pointer-events-none"></div>
+
+          <div class="space-y-4 relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold">
+              <i class="fa-solid fa-gift"></i>
+              <span>Refer & Earn Rewards</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+              Share with Neighbours, Earn ₹100 Off!
+            </h3>
+            <p class="text-orange-100 text-sm leading-relaxed">
+              Invite friends in your housing society, PG, or office. They get ₹50 off their first booking, and you unlock <strong>TRUST100 (₹100 off)</strong> on your next service.
+            </p>
+          </div>
+
+          <div class="mt-6 space-y-3 relative z-10">
+            <div class="bg-white/15 backdrop-blur-sm border border-white/30 rounded-2xl p-4 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-orange-100">Your Referral Code</div>
+                <div class="text-2xl font-extrabold tracking-widest mt-0.5">APNA100</div>
+              </div>
+              <button onclick="copyText('APNA100', 'Referral code APNA100 copied!')" class="px-4 py-2 rounded-xl bg-white text-saffron-700 font-bold text-xs hover:bg-orange-50 transition-colors shadow">
+                <i class="fa-regular fa-copy mr-1"></i> Copy
+              </button>
+            </div>
+
+            <button onclick="simulateReferralShare()" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-950 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-colors">
+              <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+              <span>Share on WhatsApp & Unlock Bonus</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9. JOIN AS A KARIGAR CTA BANNER ================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="rounded-3xl bg-white border-2 border-dashed border-saffron-500/50 p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+      <div class="space-y-2 text-center md:text-left">
+        <span class="inline-block px-3 py-1 rounded-full bg-trust-50 text-trust-700 text-xs font-bold">
+          Apna Karigar Partner Banein • Zero Joining Fee
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">
+          Are you a Skilled Worker, Mistri, or Helper?
+        </h2>
+        <p class="text-sm text-slate-600 max-w-2xl">
+          Rozgar badhayein! Join 1,500+ verified partners across Delhi, Noida, Greater Noida & Gurugram. Get direct local bookings, transparent daily earnings, and digital ratings.
+        </p>
+      </div>
+      <button onclick="openKarigarModal()" class="px-7 py-4 rounded-2xl bg-navy-900 hover:bg-saffron-600 text-white font-extrabold text-sm shadow-lg transition-all shrink-0 flex items-center gap-2">
+        <i class="fa-solid fa-helmet-safety text-saffron-500"></i>
+        <span>Register as Karigar</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= 10. FOOTER ================= -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <!-- Brand Info -->
+        <div class="space-y-3">
+          <div class="font-extrabold text-xl text-white">APNA <span class="text-saffron-500">KARIGAR</span></div>
+          <p class="text-xs font-semibold text-orange-400">"Aapke Shehar Ka Aapka Karigar"</p>
+          <p class="text-xs leading-relaxed">
+            Trusted Local Workers. One Simple Platform. Organising India's skilled, semi-skilled, and labour workforce across NCR.
+          </p>
+          <div class="flex items-center gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-green-400 font-semibold">
+              <i class="fa-solid fa-shield-check mr-1"></i>100% Verified
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300 font-semibold">
+              UPI Ready
+            </span>
+          </div>
+        </div>
+
+        <!-- Launch Cities -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Launch Cities (NCR)</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="setCityAndScroll('Delhi')" class="hover:text-saffron-500 transition-colors">Delhi (Lajpat Nagar, Rohini, Dwarka)</button></li>
+            <li><button onclick="setCityAndScroll('Noida')" class="hover:text-saffron-500 transition-colors">Noida (Sector 62, 18, 76, Indirapuram)</button></li>
+            <li><button onclick="setCityAndScroll('Greater Noida')" class="hover:text-saffron-500 transition-colors">Greater Noida (Knowledge Park, Pari Chowk)</button></li>
+            <li><button onclick="setCityAndScroll('Gurugram')" class="hover:text-saffron-500 transition-colors">Gurugram (DLF Phase 3, Sushant Lok)</button></li>
+          </ul>
+        </div>
+
+        <!-- Popular Services -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Popular Services</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="selectCategory('Electrician')" class="hover:text-saffron-500 transition-colors">Electrician & Wiring</button></li>
+            <li><button onclick="selectCategory('Plumber')" class="hover:text-saffron-500 transition-colors">Plumber & Pipe Fitting</button></li>
+            <li><button onclick="selectCategory('Rajmistri')" class="hover:text-saffron-500 transition-colors">Rajmistri / Construction Mason</button></li>
+            <li><button onclick="selectCategory('Labour')" class="hover:text-saffron-500 transition-colors">Construction Helper / Daily Labour</button></li>
+            <li><button onclick="selectCategory('Carpenter')" class="hover:text-saffron-500 transition-colors">Carpenter & Furniture Repair</button></li>
+          </ul>
+        </div>
+
+        <!-- Support & Contact -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">24×7 Support & WhatsApp MVP</h4>
+          <ul class="space-y-2 text-xs">
+            <li><i class="fa-solid fa-phone text-saffron-500 mr-2"></i>+91 98110-KARIGAR (Helpline)</li>
+            <li><i class="fa-brands fa-whatsapp text-green-400 mr-2"></i>WhatsApp Assisted Booking</li>
+            <li><i class="fa-solid fa-envelope text-saffron-500 mr-2"></i>support@apnakarigar.in</li>
+            <li class="pt-2">
+              <button onclick="openWhatsAppModal()" class="px-4 py-2 rounded-xl bg-trust-600 hover:bg-trust-700 text-white font-bold text-xs transition-colors">
+                Book via WhatsApp Now
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div>© 2026 Apna Karigar Marketplace. All rights reserved.</div>
+        <div class="font-semibold text-slate-400">#KaamWalaTrustedWala • Made for India</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Assistant Button -->
+  <button
+    onclick="openWhatsAppModal()"
+    aria-label="WhatsApp Assisted Booking"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-trust-600 hover:bg-trust-700 text-white shadow-2xl shadow-green-600/40 flex items-center justify-center text-2xl transition-transform hover:scale-110 active:scale-95"
+    title="Book on WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+
+  <!-- ================= MODALS & DRAWERS ================= -->
+
+  <!-- A. Karigar Detailed Profile Modal -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeModal('profile-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center z-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="profile-modal-body" class="p-6 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- B. Multi-Step Booking & Checkout Modal -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-7 relative">
+      <button onclick="closeModal('booking-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Stepper -->
+      <div class="flex items-center gap-2 mb-5 text-xs font-bold">
+        <span id="bk-step-1-ind" class="px-2.5 py-1 rounded-lg bg-saffron-600 text-white">1. Schedule</span>
+        <span class="text-slate-300">→</span>
+        <span id="bk-step-2-ind" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500">2. Payment</span>
+        <span class="text-slate-300">→</span>
+        <span id="bk-step-3-ind" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500">3. Confirmed</span>
+      </div>
+
+      <!-- Selected Karigar Mini Header -->
+      <div id="bk-karigar-summary" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3 mb-5"></div>
+
+      <!-- Step 1 Form -->
+      <form id="bk-step-1" onsubmit="goToBookingStep2(event)" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Select Date</label>
+            <select id="bk-date" onchange="toggleCustomDate()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-saffron-500">
+              <option value="Today">Today</option>
+              <option value="Tomorrow">Tomorrow</option>
+              <option value="Custom">Custom Date</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Time Slot</label>
+            <select id="bk-slot" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-saffron-500">
+              <option>Urgent (Within 60 Min)</option>
+              <option>Morning (9 AM - 12 PM)</option>
+              <option>Afternoon (12 PM - 4 PM)</option>
+              <option>Evening (4 PM - 7 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="bk-custom-date-wrap" class="hidden">
+          <label class="block text-xs font-bold text-slate-600 mb-1">Pick Date</label>
+          <input id="bk-custom-date" type="date" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Customer Type</label>
+            <select id="bk-cust-type" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-saffron-500">
+              <option>Household</option>
+              <option>Tenant</option>
+              <option>PG / Hostel</option>
+              <option>Small Business</option>
+              <option>Contractor</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Phone Number</label>
+            <input id="bk-phone" type="tel" required pattern="[0-9]{10}" placeholder="9876543210" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Full Address (Flat/House No., Sector, Landmark)</label>
+          <input id="bk-address" type="text" required placeholder="e.g. Flat 402, Tower B, Sector 62, Noida" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Work / Problem Description</label>
+          <textarea id="bk-desc" rows="2" required placeholder="Briefly describe the repair or work required..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm shadow-lg transition-colors">
+          Continue to Transparent Pricing
+        </button>
+      </form>
+
+      <!-- Step 2: Price & Payment -->
+      <form id="bk-step-2" onsubmit="confirmBooking(event)" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
+          <div class="flex justify-between text-slate-600">
+            <span>Inspection / Visit Fee</span>
+            <span class="font-bold text-navy-900">₹149</span>
+          </div>
+          <div id="bk-discount-row" class="hidden flex justify-between text-trust-700 font-semibold">
+            <span id="bk-discount-label">Promo Discount</span>
+            <span id="bk-discount-val">-₹50</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-navy-900 pt-2 border-t border-slate-200">
+            <span>Total Payable Now</span>
+            <span id="bk-final-total" class="text-saffron-600">₹149</span>
+          </div>
+          <p class="text-[11px] text-slate-500">*Final job labour/material cost is quoted transparently on-site before work begins.</p>
+        </div>
+
+        <!-- Promo Code Box -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Apply Promo Code (KAAM50 or TRUST100)</label>
+          <div class="flex gap-2">
+            <input id="bk-promo-input" type="text" placeholder="Enter KAAM50" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold uppercase focus:outline-none focus:border-saffron-500" />
+            <button type="button" onclick="applyBookingPromo()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800">Apply</button>
+          </div>
+          <p id="bk-promo-msg" class="hidden text-xs mt-1 font-semibold"></p>
+        </div>
+
+        <!-- Payment Method -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-2">Select Payment Method</label>
+          <div class="grid grid-cols-1 gap-2">
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-saffron-500 bg-slate-50">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="payMethod" value="UPI (GPay / PhonePe / Paytm)" checked class="accent-saffron-600" />
+                <span class="text-sm font-bold text-navy-900">UPI (GPay / PhonePe / Paytm)</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-trust-50 text-trust-700">INSTANT</span>
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-saffron-500 bg-slate-50">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="payMethod" value="Cash After Visit" class="accent-saffron-600" />
+                <span class="text-sm font-bold text-navy-900">Cash / UPI After Visit</span>
+              </div>
+              <i class="fa-solid fa-money-bill-wave text-slate-400"></i>
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-saffron-500 bg-slate-50">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="payMethod" value="Debit / Credit Card" class="accent-saffron-600" />
+                <span class="text-sm font-bold text-navy-900">Debit / Credit Card</span>
+              </div>
+              <i class="fa-regular fa-credit-card text-slate-400"></i>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="showBookingStep(1)" class="px-4 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-600">Back</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-trust-600 hover:bg-trust-700 text-white font-extrabold text-sm shadow-lg">
+            Confirm Verified Booking
+          </button>
+        </div>
+      </form>
+
+      <!-- Step 3: Confirmation -->
+      <div id="bk-step-3" class="hidden text-center space-y-4 py-2">
+        <div class="w-16 h-16 rounded-full bg-trust-50 border-2 border-trust-600 text-trust-600 flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-trust-600">Booking Confirmed!</span>
+          <h3 class="text-2xl font-extrabold text-navy-900 mt-1" id="bk-conf-id">AK-2026-4821</h3>
+          <p class="text-xs text-slate-500 mt-1">Share this Arrival OTP with your Karigar when they reach your door.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-navy-900 text-white inline-block px-8">
+          <div class="text-[10px] uppercase tracking-widest text-orange-300">Arrival Verification OTP</div>
+          <div id="bk-conf-otp" class="text-3xl font-extrabold tracking-[0.35em] mt-1">4921</div>
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button onclick="closeModal('booking-modal')" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-700">Close</button>
+          <button onclick="closeModal('booking-modal'); openBookingsDrawer();" class="flex-1 py-3 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm">
+            View in My Bookings
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. Direct Call / WhatsApp Assisted Booking Modal -->
+  <div id="whatsapp-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl p-6 relative space-y-4">
+      <button onclick="closeModal('whatsapp-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-trust-50 text-trust-600 flex items-center justify-center text-2xl">
+          <i class="fa-brands fa-whatsapp"></i>
+        </div>
+        <div>
+          <h3 id="wa-modal-title" class="text-lg font-extrabold text-navy-900">WhatsApp & Direct Call</h3>
+          <p class="text-xs text-slate-500">Fastest booking via Apna Karigar Desk</p>
+        </div>
+      </div>
+
+      <div id="wa-call-box" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+        <div>
+          <div class="text-[11px] font-bold text-slate-500 uppercase">Direct Verified Helpline</div>
+          <div id="wa-phone-display" class="text-base font-extrabold text-navy-900">+91 98110 45201</div>
+        </div>
+        <button onclick="copyText(document.getElementById('wa-phone-display').textContent, 'Phone number copied!')" class="px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800">
+          <i class="fa-solid fa-phone mr-1"></i> Copy Number
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1.5">Pre-filled WhatsApp Message Preview</label>
+        <textarea id="wa-message-preview" rows="3" class="w-full p-3 rounded-xl bg-trust-50/70 border border-green-200 text-xs text-navy-900 font-medium focus:outline-none"></textarea>
+      </div>
+
+      <button onclick="sendWhatsAppSimulated()" class="w-full py-3 rounded-xl bg-trust-600 hover:bg-trust-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+        <span>Send Booking Request on WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- D. My Bookings Slide-Over Drawer -->
+  <div id="bookings-backdrop" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm" onclick="closeBookingsDrawer()"></div>
+  <aside id="bookings-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-navy-900 text-white">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-calendar-check text-saffron-500"></i>
+        <h3 class="text-lg font-extrabold">My Bookings</h3>
+      </div>
+      <button onclick="closeBookingsDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div id="bookings-list" class="flex-1 overflow-y-auto p-5 space-y-4 bg-slate-50">
+      <!-- Bookings rendered via JS -->
+    </div>
+  </aside>
+
+  <!-- E. Rate & Review Modal -->
+  <div id="review-modal" class="hidden fixed inset-0 z-[60] bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-4">
+      <button onclick="closeModal('review-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-lg font-extrabold text-navy-900">Rate Your Karigar</h3>
+      <p id="review-karigar-name" class="text-xs text-slate-500"></p>
+
+      <form onsubmit="submitReview(event)" class="space-y-4">
+        <div class="flex items-center justify-center gap-2 py-2" id="star-rating-picker">
+          <button type="button" onclick="setReviewStars(1)" class="star-btn text-3xl text-amber-400"><i class="fa-solid fa-star"></i></button>
+          <button type="button" onclick="setReviewStars(2)" class="star-btn text-3xl text-amber-400"><i class="fa-solid fa-star"></i></button>
+          <button type="button" onclick="setReviewStars(3)" class="star-btn text-3xl text-amber-400"><i class="fa-solid fa-star"></i></button>
+          <button type="button" onclick="setReviewStars(4)" class="star-btn text-3xl text-amber-400"><i class="fa-solid fa-star"></i></button>
+          <button type="button" onclick="setReviewStars(5)" class="star-btn text-3xl text-amber-400"><i class="fa-solid fa-star"></i></button>
+        </div>
+        <textarea id="review-comment" rows="3" required placeholder="Share how the work quality, punctuality, and pricing were..." class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm">
+          Submit Verified Review
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- F. Join as a Karigar Onboarding Modal -->
+  <div id="karigar-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl relative">
+      <button onclick="closeModal('karigar-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="mb-4">
+        <span class="text-xs font-bold text-trust-600 uppercase">Apna Karigar Partner Banein</span>
+        <h3 class="text-xl font-extrabold text-navy-900 mt-0.5">Worker Registration</h3>
+        <p class="text-xs text-slate-500">Apni details bharein — hamari team Aadhaar verification ke baad aapko live kar degi.</p>
+      </div>
+
+      <form id="karigar-join-form" onsubmit="handleKarigarJoin(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Full Name (Poora Naam)</label>
+          <input id="kj-name" type="text" required placeholder="e.g. Suresh Verma" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Mobile Number</label>
+          <input id="kj-phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit WhatsApp number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Primary Skill (Kaam)</label>
+            <select id="kj-skill" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-saffron-500">
+              <option>Electrician</option>
+              <option>Plumber</option>
+              <option>Rajmistri</option>
+              <option>Labour</option>
+              <option>Carpenter</option>
+              <option>Painter</option>
+              <option>Tile Worker</option>
+              <option>Welder</option>
+              <option>Cleaner</option>
+              <option>Gardener</option>
+              <option>Tailor</option>
+              <option>Cobbler</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Experience (Years)</label>
+            <input id="kj-exp" type="number" min="1" max="40" required placeholder="e.g. 5" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">City & Locality (Shehar)</label>
+          <input id="kj-city" type="text" required placeholder="e.g. Sector 62, Noida" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron-500" />
+        </div>
+        <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-trust-600" />
+          <span class="text-xs text-slate-600">I agree to Aadhaar & Police Background Verification for the <strong>Verified Karigar</strong> badge.</span>
+        </label>
+        <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-saffron-600 text-white font-bold text-sm transition-colors">
+          Submit Partner Application
+        </button>
+      </form>
+
+      <div id="kj-success" class="hidden text-center py-6 space-y-3">
+        <div class="w-14 h-14 rounded-full bg-trust-50 text-trust-600 flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-user-check"></i>
+        </div>
+        <h4 class="text-lg font-extrabold text-navy-900">Application Received!</h4>
+        <p id="kj-app-id" class="text-xs font-bold text-saffron-600 bg-orange-50 py-1.5 px-3 rounded-lg inline-block"></p>
+        <p class="text-xs text-slate-500">Status: <strong>Pending ID Verification</strong>. Our local field team will contact you within 24 hours.</p>
+        <button onclick="resetKarigarModal()" class="w-full py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    // ==========================================
+    // 1. MASTER DATA: 12 CATEGORIES & 14 KARIGARS
+    // ==========================================
+    const CATEGORIES = [
+      { id: 'Electrician', name: 'Electrician', tier: 'Skilled', icon: 'fa-bolt', count: 215, color: 'text-amber-600 bg-amber-50' },
+      { id: 'Plumber', name: 'Plumber', tier: 'Skilled', icon: 'fa-wrench', count: 184, color: 'text-blue-600 bg-blue-50' },
+      { id: 'Rajmistri', name: 'Rajmistri / Mason', tier: 'Skilled', icon: 'fa-trowel-bricks', count: 162, color: 'text-orange-600 bg-orange-50' },
+      { id: 'Labour', name: 'Helper / Labour', tier: 'Labour', icon: 'fa-helmet-safety', count: 310, color: 'text-slate-700 bg-slate-100' },
+      { id: 'Carpenter', name: 'Carpenter', tier: 'Skilled', icon: 'fa-hammer', count: 128, color: 'text-amber-700 bg-amber-50' },
+      { id: 'Painter', name: 'Painter', tier: 'Semi-Skilled', icon: 'fa-paint-roller', count: 145, color: 'text-indigo-600 bg-indigo-50' },
+      { id: 'Tile Worker', name: 'Tile Worker', tier: 'Skilled', icon: 'fa-border-all', count: 88, color: 'text-cyan-600 bg-cyan-50' },
+      { id: 'Welder', name: 'Welder', tier: 'Skilled', icon: 'fa-fire-flame-curved', count: 74, color: 'text-rose-600 bg-rose-50' },
+      { id: 'Cleaner', name: 'Cleaner', tier: 'Semi-Skilled', icon: 'fa-broom', count: 196, color: 'text-emerald-600 bg-emerald-50' },
+      { id: 'Gardener', name: 'Gardener', tier: 'Semi-Skilled', icon: 'fa-leaf', count: 65, color: 'text-green-600 bg-green-50' },
+      { id: 'Tailor', name: 'Tailor', tier: 'Skilled', icon: 'fa-scissors', count: 92, color: 'text-purple-600 bg-purple-50' },
+      { id: 'Cobbler', name: 'Cobbler', tier: 'Semi-Skilled', icon: 'fa-shoe-prints', count: 54, color: 'text-stone-700 bg-stone-100' }
+    ];
+
+    const KARIGARS = [
+      {
+        id: 1, name: 'Rajesh Kumar', initials: 'RK', bg: 'bg-blue-700',
+        trade: 'Electrician', tier: 'Skilled', city: 'Noida', locality: 'Sector 62, Noida',
+        rating: 4.9, reviewsCount: 142, jobs: 318, exp: 9, visitFee: 149, rateMin: 250, rateLabel: '₹250–₹600 / task',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22301',
+        rateCard: [{ item: 'Fan / Switchboard Repair', price: '₹249' }, { item: 'MCB / Inverter Setup', price: '₹499' }, { item: 'Full Room Wiring Check', price: '₹599' }],
+        reviews: [{ user: 'Amit Sharma (Sector 62)', stars: 5, text: 'Fixed our inverter & MCB tripping in 30 minutes. Very polite and clean work.' }]
+      },
+      {
+        id: 2, name: 'Manoj Yadav', initials: 'MY', bg: 'bg-saffron-600',
+        trade: 'Plumber', tier: 'Skilled', city: 'Greater Noida', locality: 'Knowledge Park III, Greater Noida',
+        rating: 4.8, reviewsCount: 98, jobs: 245, exp: 7, visitFee: 149, rateMin: 200, rateLabel: '₹200–₹550 / task',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22302',
+        rateCard: [{ item: 'Tap / Mixer Replacement', price: '₹199' }, { item: 'Blocked Drain / Sink', price: '₹349' }, { item: 'Water Tank Motor Fitting', price: '₹549' }],
+        reviews: [{ user: 'Riya Verma (PG Resident)', stars: 5, text: 'Quick leakage repair in our hostel bathroom. Charged exactly as per rate card.' }]
+      },
+      {
+        id: 3, name: 'Ramphal Mistri', initials: 'RM', bg: 'bg-amber-700',
+        trade: 'Rajmistri', tier: 'Skilled', city: 'Delhi', locality: 'Lajpat Nagar, Delhi',
+        rating: 4.9, reviewsCount: 116, jobs: 280, exp: 14, visitFee: 149, rateMin: 800, rateLabel: '₹800–₹1,000 / day',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22303',
+        rateCard: [{ item: 'Wall Plaster & Crack Repair', price: '₹800/day' }, { item: 'Waterproofing & Seepage', price: '₹950/day' }, { item: 'Brickwork / Partition', price: '₹1,000/day' }],
+        reviews: [{ user: 'Sandeep Gupta', stars: 5, text: 'Solved our terrace seepage problem permanently. True experienced rajmistri.' }]
+      },
+      {
+        id: 4, name: 'Dinesh Paswan', initials: 'DP', bg: 'bg-slate-700',
+        trade: 'Labour', tier: 'Labour', city: 'Greater Noida', locality: 'Pari Chowk, Greater Noida',
+        rating: 4.7, reviewsCount: 84, jobs: 410, exp: 6, visitFee: 149, rateMin: 550, rateLabel: '₹550–₹650 / day',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22304',
+        rateCard: [{ item: 'Construction Helper (8 hrs)', price: '₹550/day' }, { item: 'Debris / Material Shifting', price: '₹600/day' }, { item: 'Team of 3 Helpers', price: '₹1,600/day' }],
+        reviews: [{ user: 'Vikram Builders', stars: 5, text: 'Punctual and hardworking helper. We book Dinesh regularly for site shifting.' }]
+      },
+      {
+        id: 5, name: 'Imran Khan', initials: 'IK', bg: 'bg-emerald-700',
+        trade: 'Carpenter', tier: 'Skilled', city: 'Gurugram', locality: 'DLF Phase 3, Gurugram',
+        rating: 4.8, reviewsCount: 129, jobs: 264, exp: 11, visitFee: 149, rateMin: 300, rateLabel: '₹300–₹750 / task',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22305',
+        rateCard: [{ item: 'Door Lock / Hinge Fix', price: '₹299' }, { item: 'Modular Kitchen Channel', price: '₹499' }, { item: 'Bed / Wardrobe Assembly', price: '₹699' }],
+        reviews: [{ user: 'Neha Kapoor', stars: 5, text: 'Assembled our entire IKEA wardrobe neatly with zero scratches.' }]
+      },
+      {
+        id: 6, name: 'Sunil Chauhan', initials: 'SC', bg: 'bg-indigo-700',
+        trade: 'Painter', tier: 'Semi-Skilled', city: 'Noida', locality: 'Indirapuram / Sec 63, Noida',
+        rating: 4.6, reviewsCount: 73, jobs: 158, exp: 8, visitFee: 149, rateMin: 600, rateLabel: '₹600–₹850 / day',
+        availableToday: false, availabilityText: 'Next Slot: Tomorrow', phone: '+91 98110 22306',
+        rateCard: [{ item: '1 Room Touch-up & Putty', price: '₹650/day' }, { item: 'Texture Wall Finish', price: '₹850/day' }, { item: 'Full 2BHK Repaint Quote', price: 'On Visit' }],
+        reviews: [{ user: 'Prashant Jain', stars: 5, text: 'Covered all furniture before painting and finished our 1BHK in 2 days.' }]
+      },
+      {
+        id: 7, name: 'Harish Prajapati', initials: 'HP', bg: 'bg-cyan-700',
+        trade: 'Tile Worker', tier: 'Skilled', city: 'Delhi', locality: 'Rohini Sector 11, Delhi',
+        rating: 4.8, reviewsCount: 64, jobs: 139, exp: 10, visitFee: 149, rateMin: 750, rateLabel: '₹750–₹950 / day',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22307',
+        rateCard: [{ item: 'Loose Tile Refixing (up to 4)', price: '₹499' }, { item: 'Epoxy Grouting (Bathroom)', price: '₹750' }, { item: 'New Floor Tiling', price: '₹900/day' }],
+        reviews: [{ user: 'Anjali Mehra', stars: 5, text: 'Clean level finishing on our balcony vitrified tiles.' }]
+      },
+      {
+        id: 8, name: 'Babloo Vishwakarma', initials: 'BV', bg: 'bg-rose-700',
+        trade: 'Welder', tier: 'Skilled', city: 'Gurugram', locality: 'Sushant Lok 1, Gurugram',
+        rating: 4.7, reviewsCount: 52, jobs: 121, exp: 12, visitFee: 149, rateMin: 400, rateLabel: '₹400–₹900 / task',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22308',
+        rateCard: [{ item: 'Iron Gate Hinge Welding', price: '₹399' }, { item: 'Balcony Grill Repair', price: '₹599' }, { item: 'AC Stand Fabrication', price: '₹850' }],
+        reviews: [{ user: 'Col. R.K. Nair', stars: 5, text: 'Brought portable welding machine and repaired our main gate on the spot.' }]
+      },
+      {
+        id: 9, name: 'Kavita Devi', initials: 'KD', bg: 'bg-teal-700',
+        trade: 'Cleaner', tier: 'Semi-Skilled', city: 'Noida', locality: 'Sector 76, Noida',
+        rating: 4.9, reviewsCount: 165, jobs: 390, exp: 5, visitFee: 149, rateMin: 350, rateLabel: '₹350–₹799 / session',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22309',
+        rateCard: [{ item: 'Bathroom Deep Cleaning', price: '₹399' }, { item: 'Kitchen Chimney & Grease', price: '₹499' }, { item: 'Move-in 1BHK Cleaning', price: '₹799' }],
+        reviews: [{ user: 'Shruti Agarwal', stars: 5, text: 'Best deep cleaning before our flat handover. Super trustworthy!' }]
+      },
+      {
+        id: 10, name: 'Mahesh Mali', initials: 'MM', bg: 'bg-green-700',
+        trade: 'Gardener', tier: 'Semi-Skilled', city: 'Gurugram', locality: 'Sector 56, Gurugram',
+        rating: 4.8, reviewsCount: 61, jobs: 175, exp: 9, visitFee: 149, rateMin: 300, rateLabel: '₹300–₹600 / visit',
+        availableToday: false, availabilityText: 'Next Slot: Tomorrow', phone: '+91 98110 22310',
+        rateCard: [{ item: 'Balcony Garden Maintenance', price: '₹299' }, { item: 'Repotting & Manure (10 pots)', price: '₹499' }, { item: 'Lawn Trimming', price: '₹599' }],
+        reviews: [{ user: 'Meera Joshi', stars: 5, text: 'Revived my dying balcony plants and set up neat organic compost.' }]
+      },
+      {
+        id: 11, name: 'Salim Master', initials: 'SM', bg: 'bg-purple-700',
+        trade: 'Tailor', tier: 'Skilled', city: 'Delhi', locality: 'Malviya Nagar, Delhi',
+        rating: 4.9, reviewsCount: 112, jobs: 295, exp: 15, visitFee: 149, rateMin: 200, rateLabel: '₹200–₹650 / job',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22311',
+        rateCard: [{ item: 'Curtain / Sofa Cover Alter', price: '₹249' }, { item: 'Doorstep Measurement & Fit', price: '₹349' }, { item: 'Bulk Suit / Uniform Alter', price: '₹599' }],
+        reviews: [{ user: 'Pooja Sethi', stars: 5, text: 'Home pickup and perfect fitting for our living room curtains.' }]
+      },
+      {
+        id: 12, name: 'Ramesh Mochi', initials: 'RM', bg: 'bg-stone-700',
+        trade: 'Cobbler', tier: 'Semi-Skilled', city: 'Noida', locality: 'Sector 18, Noida',
+        rating: 4.7, reviewsCount: 48, jobs: 188, exp: 13, visitFee: 149, rateMin: 150, rateLabel: '₹150–₹400 / job',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22312',
+        rateCard: [{ item: 'Leather Shoe Sole & Stitch', price: '₹199' }, { item: 'Trolley Bag Zip / Wheel Fix', price: '₹299' }, { item: '3-Pair Polish & Restore', price: '₹249' }],
+        reviews: [{ user: 'Rohan Malhotra', stars: 5, text: 'Saved my expensive leather boots and fixed my office laptop bag zip.' }]
+      },
+      {
+        id: 13, name: 'Vikash Sharma', initials: 'VS', bg: 'bg-blue-800',
+        trade: 'Electrician', tier: 'Skilled', city: 'Delhi', locality: 'Dwarka Sector 12, Delhi',
+        rating: 4.8, reviewsCount: 91, jobs: 210, exp: 6, visitFee: 149, rateMin: 249, rateLabel: '₹249–₹550 / task',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22313',
+        rateCard: [{ item: 'AC Power Socket / Stabilizer', price: '₹299' }, { item: 'Geyser Element Check', price: '₹349' }, { item: 'Ceiling Light Installation', price: '₹249' }],
+        reviews: [{ user: 'Karan Bedi', stars: 5, text: 'Arrived within 45 minutes in Dwarka for an urgent geyser repair.' }]
+      },
+      {
+        id: 14, name: 'Santosh Kumar', initials: 'SK', bg: 'bg-orange-700',
+        trade: 'Plumber', tier: 'Skilled', city: 'Gurugram', locality: 'Sector 45, Gurugram',
+        rating: 4.7, reviewsCount: 77, jobs: 194, exp: 8, visitFee: 149, rateMin: 220, rateLabel: '₹220–₹500 / task',
+        availableToday: true, availabilityText: 'Available Now', phone: '+91 98110 22314',
+        rateCard: [{ item: 'Flush Tank Repair', price: '₹249' }, { item: 'RO / Washing Machine Inlet', price: '₹299' }, { item: 'Bathroom Diverter Service', price: '₹449' }],
+        reviews: [{ user: 'Deepak Nair', stars: 5, text: 'Clean job, no mess left behind, and accepted UPI immediately.' }]
+      }
+    ];
+
+    const B2B_PLANS = {
+      society: {
+        title: 'Housing Societies Annual Maintenance (AMC)',
+        price: 'Starting ₹14,999 / month',
+        points: [
+          'Dedicated on-call Electrician, Plumber & Carpenter for RWA common areas & flats',
+          'Priority 45-minute SLA for society residents with ₹0 extra surge',
+          '100% Aadhaar & Police verified staff with digital entry logs'
+        ]
+      },
+      pg: {
+        title: 'PG & Hostel Maintenance Plan (Greater Noida / NCR)',
+        price: 'Starting ₹4,999 / month (Up to 40 rooms)',
+        points: [
+          'Unlimited monthly inspection visits for geysers, switches, taps & beds',
+          'Monthly deep cleaning & water tank sanitization schedule',
+          'Single consolidated GST invoice for PG/Hostel owners'
+        ]
+      },
+      contractor: {
+        title: 'Contractor Bulk Labour Supply (Rajmistri + Helpers)',
+        price: 'Custom Daily / Weekly Site Packages',
+        points: [
+          'Deploy 5 to 50 verified Rajmistris, Tile Workers, Welders & Construction Helpers',
+          'Zero-dropout replacement guarantee & attendance tracking',
+          'Direct B2B account manager for Delhi, Noida, Greater Noida & Gurugram sites'
+        ]
+      }
+    };
+
+    // ==========================================
+    // 2. STATE & LOCALSTORAGE PERSISTENCE
+    // ==========================================
+    const state = {
+      city: 'All',
+      category: 'All',
+      tier: 'All',
+      search: '',
+      availableOnly: false,
+      sortBy: 'rating',
+      activeBookingKarigarId: null,
+      bookingPromoDiscount: 0,
+      bookingPromoCode: '',
+      reviewBookingId: null,
+      reviewStars: 5,
+      bookings: []
+    };
+
+    const STORAGE_KEY = 'apna_karigar_bookings_v1';
+
+    function loadBookings() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state.bookings = JSON.parse(saved);
+        } else {
+          // Pre-populate 1 sample completed booking so users can test Rate & Review immediately
+          state.bookings = [
+            {
+              id: 'AK-2026-1042',
+              karigarId: 1,
+              karigarName: 'Rajesh Kumar',
+              trade: 'Electrician',
+              locality: 'Sector 62, Noida',
+              date: 'Yesterday',
+              slot: 'Morning (9 AM - 12 PM)',
+              customerType: 'Household',
+              address: 'Flat 304, Stellar Jeevan, Sector 62, Noida',
+              amount: 99,
+              payment: 'UPI (GPay / PhonePe / Paytm)',
+              otp: '7382',
+              status: 'Completed',
+              reviewed: false
+            }
+          ];
+          saveBookings();
+        }
+      } catch (e) {
+        state.bookings = [];
+      }
+      updateBookingsBadge();
+    }
+
+    function saveBookings() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.bookings));
+      } catch (e) {}
+      updateBookingsBadge();
+    }
+
+    // ==========================================
+    // 3. INITIALIZATION
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadBookings();
+      populateCategoryDropdown();
+      renderCategories();
+      renderKarigars();
+      selectB2BPlan('society');
+
+      // Sync all city dropdowns
+      ['nav-city-select', 'mobile-city-select', 'hero-city-select'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('change', (e) => {
+            syncCity(e.target.value);
+            renderKarigars();
+          });
+        }
+      });
+
+      document.getElementById('filter-category').addEventListener('change', (e) => {
+        state.category = e.target.value;
+        renderCategories();
+        renderKarigars();
+      });
+
+      document.getElementById('filter-tier').addEventListener('change', (e) => {
+        state.tier = e.target.value;
+        renderKarigars();
+      });
+
+      document.getElementById('filter-available').addEventListener('change', (e) => {
+        state.availableOnly = e.target.checked;
+        renderKarigars();
+      });
+
+      document.getElementById('filter-sort').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderKarigars();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['profile-modal', 'booking-modal', 'whatsapp-modal', 'review-modal', 'karigar-modal'].forEach(closeModal);
+          closeBookingsDrawer();
+        }
+      });
+    });
+
+    function syncCity(cityVal) {
+      state.city = cityVal;
+      ['nav-city-select', 'mobile-city-select', 'hero-city-select'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = cityVal;
+      });
+      document.getElementById('active-city-pill').textContent = cityVal === 'All' ? 'All NCR' : cityVal;
+    }
+
+    function setCityAndScroll(cityVal) {
+      syncCity(cityVal);
+      renderKarigars();
+      document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      state.search = document.getElementById('hero-search-input').value.trim();
+      syncCity(document.getElementById('hero-city-select').value);
+      renderKarigars();
+      document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAllFilters(e) {
+      if (e) e.preventDefault();
+      state.category = 'All';
+      state.tier = 'All';
+      state.search = '';
+      state.availableOnly = false;
+      state.sortBy = 'rating';
+      syncCity('All');
+      document.getElementById('hero-search-input').value = '';
+      document.getElementById('filter-category').value = 'All';
+      document.getElementById('filter-tier').value = 'All';
+      document.getElementById('filter-available').checked = false;
+      document.getElementById('filter-sort').value = 'rating';
+      renderCategories();
+      renderKarigars();
+    }
+
+    // ==========================================
+    // 4. CATEGORIES RENDERING
+    // ==========================================
+    function populateCategoryDropdown() {
+      const sel = document.getElementById('filter-category');
+      CATEGORIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `${c.name} (${c.tier})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function selectCategory(catId) {
+      state.category = catId;
+      document.getElementById('filter-category').value = catId;
+      renderCategories();
+      renderKarigars();
+      document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.category === cat.id;
+        return `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            class="text-left p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-3 ${
+              isActive
+                ? 'bg-orange-50 border-saffron-600 ring-2 ring-saffron-500/20 shadow-md'
+                : 'bg-white border-slate-200 hover:border-saffron-500 hover:shadow-md'
+            }"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-10 h-10 rounded-xl ${cat.color} flex items-center justify-center text-lg">
+                <i class="fa-solid ${cat.icon}"></i>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${cat.tier}</span>
+            </div>
+            <div>
+              <div class="font-bold text-sm text-navy-900 leading-snug">${cat.name}</div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1">
+                <span>${cat.count}+ verified</span>
+                <span class="font-bold text-saffron-600">₹149</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 5. KARIGAR DIRECTORY RENDERING
+    // ==========================================
+    function renderKarigars() {
+      const grid = document.getElementById('karigar-grid');
+      const emptyEl = document.getElementById('directory-empty');
+      const countEl = document.getElementById('directory-count');
+
+      let list = KARIGARS.filter(k => {
+        const matchCity = state.city === 'All' || k.city === state.city;
+        const matchCat = state.category === 'All' || k.trade === state.category;
+        const matchTier = state.tier === 'All' || k.tier === state.tier;
+        const matchAvail = !state.availableOnly || k.availableToday;
+        const q = state.search.toLowerCase();
+        const matchSearch = !q ||
+          k.name.toLowerCase().includes(q) ||
+          k.trade.toLowerCase().includes(q) ||
+          k.locality.toLowerCase().includes(q) ||
+          k.city.toLowerCase().includes(q);
+        return matchCity && matchCat && matchTier && matchAvail && matchSearch;
+      });
+
+      if (state.sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
+      else if (state.sortBy === 'fee') list.sort((a, b) => a.rateMin - b.rateMin);
+      else if (state.sortBy === 'jobs') list.sort((a, b) => b.jobs - a.jobs);
+      else if (state.sortBy === 'experience') list.sort((a, b) => b.exp - a.exp);
+
+      countEl.textContent = `Showing ${list.length} verified ${list.length === 1 ? 'karigar' : 'karigars'}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      grid.innerHTML = list.map(k => `
+        <article class="rounded-2xl bg-white border border-slate-200 hover:border-saffron-500/70 hover:shadow-xl transition-all duration-200 p-5 flex flex-col justify-between gap-4">
+          <!-- Top Profile Row -->
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="relative w-14 h-14 rounded-2xl ${k.bg} text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm">
+                ${k.initials}
+                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-trust-600 text-white text-[10px] flex items-center justify-center border-2 border-white" title="Aadhaar & Police Verified">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="font-extrabold text-base text-navy-900">${k.name}</h3>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-trust-50 text-trust-700 text-[10px] font-bold border border-green-200">
+                    <i class="fa-solid fa-shield-check"></i> Verified
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-xs font-bold text-saffron-600">${k.trade}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">${k.tier}</span>
+                </div>
+                <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+                  <i class="fa-solid fa-location-dot text-slate-400"></i>
+                  <span>${k.locality}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Strip -->
+          <div class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-center">
+            <div>
+              <div class="text-xs font-extrabold text-navy-900 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-star text-amber-400"></i> ${k.rating}
+              </div>
+              <div class="text-[10px] text-slate-500">${k.reviewsCount} reviews</div>
+            </div>
+            <div class="border-x border-slate-200">
+              <div class="text-xs font-extrabold text-navy-900">${k.jobs}+</div>
+              <div class="text-[10px] text-slate-500">Jobs Done</div>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold text-navy-900">${k.exp} Yrs</div>
+              <div class="text-[10px] text-slate-500">Experience</div>
+            </div>
+          </div>
+
+          <!-- Pricing & Availability -->
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="text-slate-500">Visit Fee: <strong class="text-navy-900">₹${k.visitFee}</strong></div>
+              <div class="font-bold text-saffron-700 mt-0.5">${k.rateLabel}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-bold text-[11px] ${
+              k.availableToday ? 'bg-trust-50 text-trust-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'
+            }">
+              <i class="fa-solid fa-circle text-[7px] mr-1 align-middle"></i>${k.availabilityText}
+            </span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <button onclick="openBookingModal(${k.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-xs shadow-sm transition-colors">
+              Book Now
+            </button>
+            <button onclick="openProfileModal(${k.id})" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-xs transition-colors">
+              Profile
+            </button>
+            <button onclick="openWhatsAppModal(${k.id})" aria-label="Direct Call" title="Direct Call" class="w-9 h-9 rounded-xl border border-slate-200 hover:border-navy-800 text-navy-900 flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-phone text-xs"></i>
+            </button>
+            <button onclick="openWhatsAppModal(${k.id})" aria-label="WhatsApp" title="WhatsApp Booking" class="w-9 h-9 rounded-xl bg-trust-50 border border-green-200 hover:bg-green-100 text-trust-600 flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ==========================================
+    // 6. KARIGAR PROFILE MODAL
+    // ==========================================
+    function openProfileModal(id) {
+      const k = KARIGARS.find(item => item.id === id);
+      if (!k) return;
+
+      const rateRows = k.rateCard.map(r => `
+        <div class="flex justify-between py-2 border-b border-slate-100 text-xs sm:text-sm">
+          <span class="text-slate-600">${r.item}</span>
+          <span class="font-bold text-navy-900">${r.price}</span>
+        </div>
+      `).join('');
+
+      const reviewsHtml = k.reviews.map(r => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-navy-900">${r.user}</span>
+            <span class="text-amber-500 font-bold"><i class="fa-solid fa-star"></i> ${r.stars}.0</span>
+          </div>
+          <p class="text-slate-600">"${r.text}"</p>
+        </div>
+      `).join('');
+
+      document.getElementById('profile-modal-body').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 border-b border-slate-200">
+          <div class="w-16 h-16 rounded-2xl ${k.bg} text-white font-extrabold text-2xl flex items-center justify-center shrink-0">${k.initials}</div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-xl font-extrabold text-navy-900">${k.name}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-trust-50 text-trust-700 text-xs font-bold border border-green-200">
+                <i class="fa-solid fa-shield-check mr-1"></i>Aadhaar & Police Verified
+              </span>
+            </div>
+            <p class="text-sm font-semibold text-saffron-600 mt-0.5">${k.trade} (${k.tier}) • ${k.exp} Years Experience</p>
+            <p class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i>${k.locality}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-5">
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Transparent Rate Card</h4>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+              <div class="flex justify-between pb-2 mb-2 border-b border-slate-200 text-xs font-bold text-saffron-600">
+                <span>Inspection / Visit Fee</span>
+                <span>₹${k.visitFee}</span>
+              </div>
+              ${rateRows}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Verified Customer Reviews (${k.reviewsCount})</h4>
+            <div class="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+              ${reviewsHtml}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-3 border-t border-slate-200">
+          <button onclick="closeModal('profile-modal'); openBookingModal(${k.id});" class="flex-1 py-3 px-5 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm shadow-lg">
+            Book ${k.name} — ₹${k.visitFee} Visit
+          </button>
+          <button onclick="closeModal('profile-modal'); openWhatsAppModal(${k.id});" class="py-3 px-5 rounded-xl bg-trust-50 border border-green-200 text-trust-700 font-bold text-sm hover:bg-green-100">
+            <i class="fa-brands fa-whatsapp mr-1.5"></i>Call / WhatsApp
+          </button>
+        </div>
+      `;
+
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // 7. MULTI-STEP BOOKING MODAL
+    // ==========================================
+    function openBookingModal(karigarId) {
+      const k = KARIGARS.find(item => item.id === karigarId);
+      if (!k) return;
+
+      state.activeBookingKarigarId = karigarId;
+      state.bookingPromoDiscount = 0;
+      state.bookingPromoCode = '';
+
+      document.getElementById('bk-karigar-summary').innerHTML = `
+        <div class="w-11 h-11 rounded-xl ${k.bg} text-white font-extrabold flex items-center justify-center shrink-0">${k.initials}</div>
+        <div class="flex-1 min-w-0">
+          <div class="font-extrabold text-sm text-navy-900 truncate">${k.name} <span class="text-trust-600 text-xs"><i class="fa-solid fa-circle-check"></i></span></div>
+          <div class="text-xs text-slate-500">${k.trade} • ${k.locality}</div>
+        </div>
+        <div class="text-right">
+          <div class="text-xs font-bold text-saffron-600">₹${k.visitFee}</div>
+          <div class="text-[10px] text-slate-400">Visit Fee</div>
+        </div>
+      `;
+
+      document.getElementById('bk-promo-input').value = '';
+      document.getElementById('bk-promo-msg').classList.add('hidden');
+      updateBookingTotalUI();
+      showBookingStep(1);
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function toggleCustomDate() {
+      const isCustom = document.getElementById('bk-date').value === 'Custom';
+      document.getElementById('bk-custom-date-wrap').classList.toggle('hidden', !isCustom);
+    }
+
+    function showBookingStep(step) {
+      [1, 2, 3].forEach(s => {
+        document.getElementById(`bk-step-${s}`).classList.toggle('hidden', s !== step);
+        const ind = document.getElementById(`bk-step-${s}-ind`);
+        if (s === step) ind.className = 'px-2.5 py-1 rounded-lg bg-saffron-600 text-white';
+        else if (s < step) ind.className = 'px-2.5 py-1 rounded-lg bg-trust-50 text-trust-700';
+        else ind.className = 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500';
+      });
+    }
+
+    function goToBookingStep2(e) {
+      e.preventDefault();
+      showBookingStep(2);
+    }
+
+    function applyBookingPromo() {
+      const code = document.getElementById('bk-promo-input').value.trim().toUpperCase();
+      const msg = document.getElementById('bk-promo-msg');
+      msg.classList.remove('hidden');
+
+      if (code === 'KAAM50') {
+        state.bookingPromoDiscount = 50;
+        state.bookingPromoCode = 'KAAM50';
+        msg.textContent = '✓ KAAM50 applied! ₹50 off your first visit.';
+        msg.className = 'text-xs mt-1 font-semibold text-trust-600';
+      } else if (code === 'TRUST100') {
+        state.bookingPromoDiscount = 100;
+        state.bookingPromoCode = 'TRUST100';
+        msg.textContent = '✓ TRUST100 applied! ₹100 referral reward deducted.';
+        msg.className = 'text-xs mt-1 font-semibold text-trust-600';
+      } else {
+        state.bookingPromoDiscount = 0;
+        state.bookingPromoCode = '';
+        msg.textContent = '✕ Invalid code. Try KAAM50 or TRUST100.';
+        msg.className = 'text-xs mt-1 font-semibold text-rose-600';
+      }
+      updateBookingTotalUI();
+    }
+
+    function updateBookingTotalUI() {
+      const finalAmt = Math.max(0, 149 - state.bookingPromoDiscount);
+      document.getElementById('bk-final-total').textContent = `₹${finalAmt}`;
+      const row = document.getElementById('bk-discount-row');
+      if (state.bookingPromoDiscount > 0) {
+        row.classList.remove('hidden');
+        document.getElementById('bk-discount-label').textContent = `Promo (${state.bookingPromoCode})`;
+        document.getElementById('bk-discount-val').textContent = `-₹${state.bookingPromoDiscount}`;
+      } else {
+        row.classList.add('hidden');
+      }
+    }
+
+    function confirmBooking(e) {
+      e.preventDefault();
+      const k = KARIGARS.find(item => item.id === state.activeBookingKarigarId);
+      const dateVal = document.getElementById('bk-date').value === 'Custom'
+        ? (document.getElementById('bk-custom-date').value || 'Scheduled Date')
+        : document.getElementById('bk-date').value;
+      const slot = document.getElementById('bk-slot').value;
+      const custType = document.getElementById('bk-cust-type').value;
+      const address = document.getElementById('bk-address').value;
+      const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
+      const finalAmt = Math.max(0, 149 - state.bookingPromoDiscount);
+
+      const bookingId = `AK-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const otp = `${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const newBooking = {
+        id: bookingId,
+        karigarId: k.id,
+        karigarName: k.name,
+        trade: k.trade,
+        locality: k.locality,
+        date: dateVal,
+        slot,
+        customerType: custType,
+        address,
+        amount: finalAmt,
+        payment: payMethod,
+        otp,
+        status: 'Karigar Assigned',
+        reviewed: false
+      };
+
+      state.bookings.unshift(newBooking);
+      saveBookings();
+
+      document.getElementById('bk-conf-id').textContent = bookingId;
+      document.getElementById('bk-conf-otp').textContent = otp;
+      showBookingStep(3);
+      showToast(`Booking ${bookingId} confirmed! OTP: ${otp}`, 'success');
+    }
+
+    // ==========================================
+    // 8. MY BOOKINGS DRAWER & RATING SYSTEM
+    // ==========================================
+    function updateBookingsBadge() {
+      document.getElementById('bookings-badge').textContent = state.bookings.length;
+    }
+
+    function openBookingsDrawer() {
+      renderBookingsList();
+      document.getElementById('bookings-backdrop').classList.remove('hidden');
+      document.getElementById('bookings-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeBookingsDrawer() {
+      document.getElementById('bookings-backdrop').classList.add('hidden');
+      document.getElementById('bookings-drawer').classList.add('translate-x-full');
+    }
+
+    function renderBookingsList() {
+      const container = document.getElementById('bookings-list');
+      if (state.bookings.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-2">
+            <i class="fa-regular fa-calendar-xmark text-3xl text-slate-300"></i>
+            <p class="text-sm font-bold text-slate-600">No bookings yet</p>
+            <p class="text-xs text-slate-400">Book a verified Karigar starting at ₹149.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.bookings.map(b => {
+        const isCompleted = b.status === 'Completed';
+        const isCancelled = b.status === 'Cancelled';
+        const statusColor = isCompleted ? 'bg-trust-50 text-trust-700 border-green-200'
+          : isCancelled ? 'bg-rose-50 text-rose-600 border-rose-200'
+          : 'bg-orange-50 text-saffron-700 border-orange-200';
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400">${b.id} • ${b.customerType}</div>
+                <h4 class="font-extrabold text-sm text-navy-900 mt-0.5">${b.karigarName} (${b.trade})</h4>
+                <div class="text-xs text-slate-500 mt-0.5">${b.date} • ${b.slot}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold border ${statusColor}">${b.status}</span>
+            </div>
+
+            <!-- Progress Tracker -->
+            ${!isCancelled ? `
+              <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 pt-1">
+                <span class="text-trust-600"><i class="fa-solid fa-circle-check mr-1"></i>Confirmed</span>
+                <span class="h-0.5 flex-1 mx-1.5 ${isCompleted ? 'bg-trust-600' : 'bg-saffron-500'}"></span>
+                <span class="${isCompleted ? 'text-trust-600' : 'text-saffron-600'}"><i class="fa-solid fa-circle-check mr-1"></i>Assigned</span>
+                <span class="h-0.5 flex-1 mx-1.5 ${isCompleted ? 'bg-trust-600' : 'bg-slate-200'}"></span>
+                <span class="${isCompleted ? 'text-trust-600' : 'text-slate-400'}">Completed</span>
+              </div>
+            ` : ''}
+
+            <div class="flex items-center justify-between text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+              <span class="text-slate-600">Paid: <strong>₹${b.amount}</strong> (${b.payment.split(' ')[0]})</span>
+              <span class="font-extrabold text-navy-900">OTP: <span class="text-saffron-600 tracking-wider">${b.otp}</span></span>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              ${isCompleted && !b.reviewed ? `
+                <button onclick="openReviewModal('${b.id}')" class="flex-1 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-xs">
+                  <i class="fa-solid fa-star mr-1"></i> Rate & Review
+                </button>
+              ` : ''}
+              ${isCompleted && b.reviewed ? `
+                <span class="flex-1 py-2 text-center rounded-xl bg-trust-50 text-trust-700 font-bold text-xs">
+                  <i class="fa-solid fa-check mr-1"></i> Reviewed
+                </span>
+              ` : ''}
+              ${!isCompleted && !isCancelled ? `
+                <button onclick="markBookingCompleted('${b.id}')" class="flex-1 py-2 rounded-xl bg-trust-600 hover:bg-trust-700 text-white font-bold text-xs">
+                  Mark Completed
+                </button>
+                <button onclick="cancelBooking('${b.id}')" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-xs">
+                  Cancel
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function markBookingCompleted(bookingId) {
+      const b = state.bookings.find(item => item.id === bookingId);
+      if (b) {
+        b.status = 'Completed';
+        saveBookings();
+        renderBookingsList();
+        showToast('Job marked completed! You can now rate your Karigar.', 'success');
+      }
+    }
+
+    function cancelBooking(bookingId) {
+      const b = state.bookings.find(item => item.id === bookingId);
+      if (b) {
+        b.status = 'Cancelled';
+        saveBookings();
+        renderBookingsList();
+        showToast(`Booking ${bookingId} cancelled.`);
+      }
+    }
+
+    function openReviewModal(bookingId) {
+      const b = state.bookings.find(item => item.id === bookingId);
+      if (!b) return;
+      state.reviewBookingId = bookingId;
+      state.reviewStars = 5;
+      setReviewStars(5);
+      document.getElementById('review-karigar-name').textContent = `Reviewing ${b.karigarName} (${b.trade}) • ${b.id}`;
+      document.getElementById('review-comment').value = '';
+      document.getElementById('review-modal').classList.remove('hidden');
+    }
+
+    function setReviewStars(count) {
+      state.reviewStars = count;
+      document.querySelectorAll('#star-rating-picker .star-btn').forEach((btn, idx) => {
+        btn.className = `star-btn text-3xl ${idx < count ? 'text-amber-400' : 'text-slate-200'}`;
+      });
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      const b = state.bookings.find(item => item.id === state.reviewBookingId);
+      const comment = document.getElementById('review-comment').value.trim();
+      if (b) {
+        b.reviewed = true;
+        saveBookings();
+
+        const k = KARIGARS.find(item => item.id === b.karigarId);
+        if (k) {
+          k.reviews.unshift({ user: 'Verified Customer (You)', stars: state.reviewStars, text: comment });
+          k.reviewsCount += 1;
+          renderKarigars();
+        }
+        renderBookingsList();
+        closeModal('review-modal');
+        showToast('Thank you! Your verified review is now live.', 'success');
+      }
+    }
+
+    // ==========================================
+    // 9. B2B HUB, WHATSAPP & KARIGAR ONBOARDING
+    // ==========================================
+    function selectB2BPlan(planKey) {
+      const plan = B2B_PLANS[planKey];
+      document.querySelectorAll('.b2b-tab-btn').forEach(btn => {
+        const active = btn.dataset.plan === planKey;
+        btn.className = active
+          ? 'b2b-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-saffron-600 text-white transition-all'
+          : 'b2b-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition-all';
+      });
+
+      document.getElementById('b2b-plan-details').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-white">${plan.title}</h3>
+          <span class="px-3 py-1 rounded-lg bg-trust-600/20 border border-green-400/30 text-green-300 text-xs font-bold">${plan.price}</span>
+        </div>
+        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 pt-1">
+          ${plan.points.map(pt => `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-saffron-500 mt-1"></i><span>${pt}</span></li>`).join('')}
+        </ul>
+      `;
+
+      const mapVal = {
+        society: 'Housing Societies AMC',
+        pg: 'PG & Hostel Maintenance Plan',
+        contractor: 'Contractor Bulk Labour Supply'
+      };
+      document.getElementById('b2b-plan-select').value = mapVal[planKey];
+    }
+
+    function handleB2BSubmit(e) {
+      e.preventDefault();
+      const org = document.getElementById('b2b-org').value;
+      const plan = document.getElementById('b2b-plan-select').value;
+      const city = document.getElementById('b2b-city').value;
+      const refId = `AK-B2B-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      document.getElementById('b2b-ref-text').innerHTML = `Ref ID: <strong>${refId}</strong> for <strong>${org}</strong> (${plan} in ${city}). Our NCR B2B manager will call you shortly.`;
+      document.getElementById('b2b-success').classList.remove('hidden');
+      document.getElementById('b2b-quote-form').reset();
+      showToast(`B2B Quote Request ${refId} submitted!`, 'success');
+    }
+
+    function openWhatsAppModal(karigarId = null) {
+      const k = karigarId ? KARIGARS.find(item => item.id === karigarId) : null;
+      const city = state.city === 'All' ? 'NCR' : state.city;
+
+      if (k) {
+        document.getElementById('wa-modal-title').textContent = `Connect with ${k.name}`;
+        document.getElementById('wa-phone-display').textContent = k.phone;
+        document.getElementById('wa-message-preview').value = `Namaste Apna Karigar! I want to book ${k.name} (${k.trade}) in ${k.locality} for ₹149 inspection visit. Please confirm earliest slot.`;
+      } else {
+        document.getElementById('wa-modal-title').textContent = 'WhatsApp Assisted Booking';
+        document.getElementById('wa-phone-display').textContent = '+91 98110 45201';
+        document.getElementById('wa-message-preview').value = `Namaste Apna Karigar! I need a verified local worker in ${city}. Please share available karigars and ₹149 visit slots.`;
+      }
+      document.getElementById('whatsapp-modal').classList.remove('hidden');
+    }
+
+    function sendWhatsAppSimulated() {
+      closeModal('whatsapp-modal');
+      showToast('WhatsApp booking request sent! Our desk will reply in 2 minutes.', 'success');
+    }
+
+    function simulateReferralShare() {
+      copyText('Use my Apna Karigar code APNA100 for trusted local workers in NCR!', 'Referral link & code APNA100 copied for WhatsApp!');
+    }
+
+    function openKarigarModal() {
+      document.getElementById('karigar-join-form').classList.remove('hidden');
+      document.getElementById('kj-success').classList.add('hidden');
+      document.getElementById('karigar-modal').classList.remove('hidden');
+    }
+
+    function handleKarigarJoin(e) {
+      e.preventDefault();
+      const name = document.getElementById('kj-name').value;
+      const appId = `AK-PARTNER-${Math.floor(10000 + Math.random() * 90000)}`;
+      document.getElementById('kj-app-id').textContent = `Application ID: ${appId} (${name})`;
+      document.getElementById('karigar-join-form').classList.add('hidden');
+      document.getElementById('kj-success').classList.remove('hidden');
+      document.getElementById('karigar-join-form').reset();
+      showToast(`Welcome ${name}! Partner Application ${appId} submitted.`, 'success');
+    }
+
+    function resetKarigarModal() {
+      closeModal('karigar-modal');
+    }
+
+    // ==========================================
+    // 10. SHARED UTILITIES (CLIPBOARD, MODALS, TOASTS)
+    // ==========================================
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function copyText(text, toastMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {}
+      document.body.removeChild(textarea);
+      showToast(toastMsg, 'success');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const style = type === 'success'
+        ? 'bg-navy-900 border-trust-600 text-white'
+        : 'bg-navy-900 border-slate-700 text-slate-100';
+      const icon = type === 'success'
+        ? 'fa-circle-check text-green-400'
+        : 'fa-circle-info text-saffron-500';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border ${style} shadow-2xl text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-sm shrink-0"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
